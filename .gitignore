@@ -34,3 +34,6 @@ supabase/.branches
 
 # Capturas de las pruebas
 tests/e2e/screenshots
+
+# Copias empaquetadas del proyecto
+*.zip
