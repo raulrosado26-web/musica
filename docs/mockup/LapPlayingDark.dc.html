@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lap: reproduciendo (oscuro)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A7A196}a:hover{color:#F2EFE8}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; background: #121317; padding: 40px 64px; font-family: Inter, sans-serif; color: #F2EFE8; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; color: #A7A196">Música · Reproduciendo en esta lap</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">Ahora suena</span>
+    </div>
+    <span style="display: flex; align-items: center; gap: 8px; background: #2A2416; border: 1px solid #4A3D20; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #F5D493">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #2E8B57"></span>
+      Controlado desde: Cel de Rulich
+    </span>
+  </div>
+
+  <div style="display: flex; gap: 28px; flex-grow: 1">
+    <div style="flex-grow: 1; background: #1C1E24; border: 1px solid #2C2F37; border-radius: 20px; padding: 32px; display: flex; gap: 36px; align-items: center">
+      <div role="img" aria-label="Carátula de ejemplo" style="width: 380px; height: 380px; flex-shrink: 0; border-radius: 16px; background: #0B0C0F; position: relative; overflow: hidden">
+        <div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #F5B544; left: 60px; top: 60px"></div>
+        <div style="position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #0B0C0F; left: 135px; top: 135px"></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: #22252C"></div>
+        <span style="position: absolute; left: 20px; bottom: 20px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: #F6F4EF; letter-spacing: 1px">CARÁTULA</span>
+      </div>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 600; color: #F5B544; text-transform: uppercase; letter-spacing: 1px">Del álbum Costa Norte</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1">Marea alta</span>
+          <span style="font-size: 18px; color: #A7A196">Los Cenotes</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 8px; border-radius: 4px; background: #2C2F37; position: relative">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 42%; border-radius: 4px; background: #F5B544"></div>
+            <div style="position: absolute; left: 42%; top: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #0B0C0F"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #A7A196"><span>1:34</span><span>3:42</span></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px">
+          <button type="button" aria-label="Aleatorio" style="width: 48px; height: 48px; border-radius: 12px; border: 1px solid #2C2F37; background: #1C1E24; color: #F2EFE8; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg></button>
+          <button type="button" aria-label="Anterior" style="width: 56px; height: 56px; border-radius: 14px; border: 1px solid #2C2F37; background: #1C1E24; color: #F2EFE8; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg></button>
+          <button type="button" aria-label="{{playLabel}}" onClick="{{toggle}}" style="width: 76px; height: 76px; border-radius: 20px; border: 0; background: #F5B544; color: #1A1406; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+            <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></sc-if>
+          </button>
+          <button type="button" aria-label="Siguiente" style="width: 56px; height: 56px; border-radius: 14px; border: 1px solid #2C2F37; background: #1C1E24; color: #F2EFE8; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"></path></svg></button>
+          <button type="button" aria-label="Repetir" style="width: 48px; height: 48px; border-radius: 12px; border: 1px solid #2C2F37; background: #1C1E24; color: #F2EFE8; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"></path><path d="M3 11V9a3 3 0 0 1 3-3h15"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v2a3 3 0 0 1-3 3H3"></path></svg></button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #A7A196">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+          <div style="width: 200px; height: 6px; border-radius: 3px; background: #2C2F37; position: relative"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 70%; border-radius: 3px; background: #F2EFE8"></div></div>
+          <span>70%</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 340px; background: #1C1E24; border: 1px solid #2C2F37; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Sigue en la cola</span>
+        <span style="font-size: 12px; color: #A7A196">5 canciones</span>
+      </div>
+      <sc-for list="{{queue}}" as="q" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; background: #23262D">
+          <div aria-hidden="true" style="{{q.cover}}"></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+            <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{q.title}}</span>
+            <span style="font-size: 12px; color: #A7A196">{{q.artist}}</span>
+          </div>
+          <span style="font-size: 12px; color: #A7A196">{{q.time}}</span>
+        </div>
+      </sc-for>
+      <span style="font-size: 12px; color: #A7A196; margin-top: auto">Agrega canciones desde el cel.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { playing: true }; }
+  renderVals() {
+    const colors = ['#F5B544', '#3A3D46', '#C9D6C4', '#E8B4A0', '#9FB4C7'];
+    const songs = [
+      ['Luz de Izamal', 'Trío Amarillo', '4:05'],
+      ['Ramón y cacao', 'La Henequenera', '3:18'],
+      ['Viento del norte', 'Costa Esmeralda', '2:57'],
+      ['Noche en Progreso', 'Los Cenotes', '3:51'],
+      ['Jarana nueva', 'Banda Sisal', '4:22']
+    ];
+    const queue = songs.map((s, i) => ({ title: s[0], artist: s[1], time: s[2], cover: 'width:44px;height:44px;border-radius:8px;flex-shrink:0;background:' + colors[i] }));
+    const playing = this.state.playing;
+    return { queue, playing, paused: !playing, playLabel: playing ? 'Pausar' : 'Reproducir', toggle: () => this.setState({ playing: !playing }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Apariencia: claro, oscuro o por horario</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5E5A52}a:hover{color:#17191E}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; background: #F6F4EF; padding: 48px 64px; font-family: Inter, sans-serif; color: #17191E; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; color: #5E5A52">Música · Ajustes</span>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">Apariencia</h1>
+    </div>
+    <span style="background: #FFF6E3; border: 1px solid #F1D9A6; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #1A1406">Ahora 3:47 pm · {{activeLabel}}</span>
+  </div>
+
+  <div style="display: flex; gap: 28px; flex-grow: 1">
+    <div style="width: 520px; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 12px; font-weight: 600; color: #5E5A52; letter-spacing: 1px; text-transform: uppercase">Tema</span>
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="{{o.box}}">
+          <span aria-hidden="true" style="{{o.thumb}}">
+            <span style="{{o.bar}}"></span>
+            <span style="display: flex; gap: 6px"><span style="{{o.tile}}"></span><span style="{{o.tile}}"></span><span style="{{o.tile}}"></span></span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; text-align: left">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #17191E">{{o.name}}</span>
+            <span style="font-size: 14px; color: #5E5A52">{{o.desc}}</span>
+          </span>
+          <span aria-hidden="true" style="{{o.radio}}"><span style="{{o.dot}}"></span></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="flex-grow: 1; background: #FFFFFF; border: 1px solid #E6E2D9; border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Horario del modo claro</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; opacity: {{schedOpacity}}">
+        <div style="background: #F6F4EF; border: 1px solid #E6E2D9; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #5E5A52">Desde</span>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <button type="button" aria-label="Media hora antes" onClick="{{fromDown}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; font-size: 20px; font-weight: 600; cursor: pointer">−</button>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{fromText}}</span>
+            <button type="button" aria-label="Media hora después" onClick="{{fromUp}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; font-size: 20px; font-weight: 600; cursor: pointer">+</button>
+          </div>
+        </div>
+        <div style="background: #F6F4EF; border: 1px solid #E6E2D9; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #5E5A52">Hasta</span>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <button type="button" aria-label="Media hora antes" onClick="{{toDown}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; font-size: 20px; font-weight: 600; cursor: pointer">−</button>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">{{toText}}</span>
+            <button type="button" aria-label="Media hora después" onClick="{{toUp}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; font-size: 20px; font-weight: 600; cursor: pointer">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; opacity: {{schedOpacity}}">
+        <div role="img" aria-label="Línea de 24 horas: amarillo es modo claro, oscuro es modo oscuro" style="height: 14px; border-radius: 7px; background: #2B2E35; position: relative; overflow: hidden">
+          <div style="{{lightSeg}}"></div>
+          <div style="{{lightSeg2}}"></div>
+          <div style="position: absolute; top: 0; bottom: 0; left: 65.8%; width: 3px; background: #17191E"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+      </div>
+
+      <span style="font-size: 14px; line-height: 1.5">{{summary}}</span>
+      <div style="border-top: 1px solid #E6E2D9; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; color: #5E5A52">Aplica a la página de la lap y al control del cel. El cambio es automático, aunque esté sonando música.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'auto', from: 420, to: 1080 }; }
+  fmt(m) {
+    const h = Math.floor(m / 60) % 24, mm = m % 60;
+    const ap = h < 12 ? 'am' : 'pm';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap;
+  }
+  renderVals() {
+    const { mode, from, to } = this.state;
+    const now = 15 * 60 + 47;
+    const inLight = from < to ? (now >= from && now < to) : (now >= from || now < to);
+    const isDark = mode === 'dark' || (mode === 'auto' && !inLight);
+    const opts = [
+      { id: 'dark', name: 'Oscuro', desc: 'Siempre oscuro. Ideal de noche.', d: true },
+      { id: 'light', name: 'Claro', desc: 'Siempre claro. Ideal de día.', d: false },
+      { id: 'auto', name: 'Automático por horario', desc: 'Claro de ' + this.fmt(from) + ' a ' + this.fmt(to) + ', oscuro el resto.', d: null }
+    ];
+    const options = opts.map((o) => {
+      const sel = mode === o.id;
+      const thumbBg = o.d === true ? '#17191E' : o.d === false ? '#F6F4EF' : 'linear-gradient(90deg,#F6F4EF 50%,#17191E 50%)';
+      const tileBg = o.d === true ? '#3A3D46' : o.d === false ? '#E6E2D9' : '#8E8A82';
+      return {
+        name: o.name, desc: o.desc, pressed: sel ? 'true' : 'false',
+        pick: () => this.setState({ mode: o.id }),
+        box: 'display:flex;align-items:center;gap:18px;width:100%;padding:14px 18px;border-radius:16px;cursor:pointer;font-family:Inter,sans-serif;background:#FFFFFF;' + (sel ? 'border:2px solid #17191E;' : 'border:1px solid #E6E2D9;'),
+        thumb: 'width:96px;height:60px;flex-shrink:0;border-radius:10px;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;border:1px solid #E6E2D9;background:' + thumbBg,
+        bar: 'width:36px;height:6px;border-radius:3px;background:#F5B544',
+        tile: 'width:20px;height:18px;border-radius:4px;background:' + tileBg,
+        radio: 'width:22px;height:22px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid ' + (sel ? '#17191E' : '#8E8A82'),
+        dot: 'width:12px;height:12px;border-radius:50%;background:' + (sel ? '#F5B544' : 'transparent')
+      };
+    });
+    const pct = (m) => (m / 1440 * 100).toFixed(2) + '%';
+    const seg = (a, b) => 'position:absolute;top:0;bottom:0;background:#F5B544;left:' + pct(a) + ';width:' + pct(b - a);
+    let lightSeg, lightSeg2;
+    if (from < to) { lightSeg = seg(from, to); lightSeg2 = 'display:none'; }
+    else { lightSeg = seg(from, 1440); lightSeg2 = seg(0, to); }
+    const step = (k, d) => () => {
+      const v = (this.state[k] + d + 1440) % 1440;
+      const other = k === 'from' ? this.state.to : this.state.from;
+      if (v === other) return;
+      this.setState({ [k]: v });
+    };
+    const summary = mode === 'auto'
+      ? 'Claro de ' + this.fmt(from) + ' a ' + this.fmt(to) + '. Fuera de ese horario la página se pone oscura sola, sin tocar nada.'
+      : mode === 'dark' ? 'Elegiste siempre oscuro: el horario no se usa.' : 'Elegiste siempre claro: el horario no se usa.';
+    return {
+      options, summary, lightSeg, lightSeg2,
+      fromText: this.fmt(from), toText: this.fmt(to),
+      fromDown: step('from', -30), fromUp: step('from', 30), toDown: step('to', -30), toUp: step('to', 30),
+      schedOpacity: mode === 'auto' ? '1' : '0.45',
+      activeLabel: isDark ? 'modo oscuro activo' : 'modo claro activo'
+    };
+  }
+}
+</script>
+</body>
+</html>

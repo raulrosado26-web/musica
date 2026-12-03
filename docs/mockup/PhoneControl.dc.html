@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cel: control remoto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5E5A52}a:hover{color:#17191E}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F4EF; font-family: Inter, sans-serif; color: #17191E; display: flex; flex-direction: column">
+  <div style="flex-grow: 1; padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px; background: #FFF6E3; border: 1px solid #F1D9A6; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #1A1406">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #2E8B57"></span>
+        Conectado a Lap de Rulich
+      </span>
+      <button type="button" aria-label="Desconectar" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+    </div>
+
+    <div role="img" aria-label="Carátula de ejemplo" style="align-self: center; width: 260px; height: 260px; border-radius: 20px; background: #17191E; position: relative; overflow: hidden">
+      <div style="position: absolute; width: 180px; height: 180px; border-radius: 50%; background: #F5B544; left: 40px; top: 40px"></div>
+      <div style="position: absolute; width: 76px; height: 76px; border-radius: 50%; background: #17191E; left: 92px; top: 92px"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: #2B2E35"></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Marea alta</span>
+      <span style="font-size: 15px; color: #5E5A52">Los Cenotes · Costa Norte</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="height: 6px; border-radius: 3px; background: #E6E2D9; position: relative">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 42%; border-radius: 3px; background: #F5B544"></div>
+        <div style="position: absolute; left: 42%; top: -5px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #17191E"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52"><span>1:34</span><span>3:42</span></div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" aria-label="Aleatorio" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: transparent; color: #5E5A52; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg></button>
+      <button type="button" aria-label="Anterior" style="width: 56px; height: 56px; border-radius: 16px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg></button>
+      <button type="button" aria-label="{{playLabel}}" onClick="{{toggle}}" style="width: 80px; height: 80px; border-radius: 24px; border: 0; background: #17191E; color: #F5B544; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+        <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></sc-if>
+      </button>
+      <button type="button" aria-label="Siguiente" style="width: 56px; height: 56px; border-radius: 16px; border: 1px solid #E6E2D9; background: #FFFFFF; color: #17191E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"></path></svg></button>
+      <button type="button" aria-label="Repetir" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: transparent; color: #5E5A52; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"></path><path d="M3 11V9a3 3 0 0 1 3-3h15"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v2a3 3 0 0 1-3 3H3"></path></svg></button>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E6E2D9; border-radius: 14px; padding: 10px 14px">
+      <button type="button" aria-label="Bajar volumen" style="width: 44px; height: 44px; border: 0; background: transparent; color: #17191E; font-size: 22px; font-weight: 600; cursor: pointer">−</button>
+      <div style="flex-grow: 1; height: 6px; border-radius: 3px; background: #E6E2D9; position: relative"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 70%; border-radius: 3px; background: #17191E"></div></div>
+      <span style="font-size: 13px; color: #5E5A52; width: 36px; text-align: right">70%</span>
+      <button type="button" aria-label="Subir volumen" style="width: 44px; height: 44px; border: 0; background: transparent; color: #17191E; font-size: 22px; font-weight: 600; cursor: pointer">+</button>
+    </div>
+  </div>
+
+  <nav aria-label="Secciones" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E6E2D9; padding: 8px 12px 20px">
+    <a href="PhoneControl.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; text-decoration: none; color: #1A1406; font-size: 12px; font-weight: 600"><span style="width: 44px; height: 28px; border-radius: 999px; background: #F5B544; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></span>Control</a>
+    <a href="PhoneSearch.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; text-decoration: none; color: #5E5A52; font-size: 12px; font-weight: 600"><span style="height: 28px; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span>Buscar</a>
+    <a href="PhoneSearch.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; text-decoration: none; color: #5E5A52; font-size: 12px; font-weight: 600"><span style="height: 28px; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></span>Cola</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { playing: true }; }
+  renderVals() {
+    const playing = this.state.playing;
+    return { playing, paused: !playing, playLabel: playing ? 'Pausar' : 'Reproducir', toggle: () => this.setState({ playing: !playing }) };
+  }
+}
+</script>
+</body>
+</html>

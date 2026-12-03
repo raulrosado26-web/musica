@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lap: escanea para vincular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5E5A52}a:hover{color:#17191E}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; background: #F6F4EF; padding: 48px 64px; font-family: Inter, sans-serif; color: #17191E; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; color: #5E5A52">Música · Vincular</span>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.5px">Escanea para controlar tu música</h1>
+    </div>
+    <span style="background: #FFF6E3; border: 1px solid #F1D9A6; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #1A1406">Esperando el cel…</span>
+  </div>
+
+  <div style="display: flex; gap: 28px; flex-grow: 1">
+    <div style="width: 440px; background: #FFFFFF; border: 1px solid #E6E2D9; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px">
+      <div style="background: #FFFFFF; border: 2px solid #17191E; border-radius: 16px; padding: 16px">
+        <div role="img" aria-label="Código QR de ejemplo" style="display: grid; grid-template-columns: repeat(25, 10px); grid-auto-rows: 10px">
+          <sc-for list="{{cells}}" as="c" hint-placeholder-count="625">
+            <div style="{{c.style}}"></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <span style="font-size: 13px; color: #5E5A52">O entra desde el cel a</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">musica.rulich.app/<span style="background: #F5B544; color: #1A1406; border-radius: 6px; padding: 0 8px">K7P2Q</span></span>
+      </div>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border: 1px solid #E6E2D9; border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Así se conecta</span>
+        <div style="display: flex; gap: 16px; align-items: flex-start">
+          <span style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #17191E; color: #F5B544; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">1</span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Abre la cámara del cel</span><span style="font-size: 14px; color: #5E5A52">Apunta al QR. No hay que instalar ninguna app.</span></div>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start">
+          <span style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #17191E; color: #F5B544; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">2</span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Se abre el control remoto</span><span style="font-size: 14px; color: #5E5A52">Busca canciones, arma la cola, pausa y sube el volumen.</span></div>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: flex-start">
+          <span style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #17191E; color: #F5B544; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">3</span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">La música suena en esta lap</span><span style="font-size: 14px; color: #5E5A52">Aquí ves la carátula, el avance y lo que sigue.</span></div>
+        </div>
+      </div>
+      <div style="background: #17191E; border-radius: 20px; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; font-weight: 600; color: #FFFFFF">El código cambia en 4:52</span>
+          <span style="font-size: 13px; color: #B9B4A9">Solo un cel puede controlar la sesión a la vez.</span>
+        </div>
+        <button type="button" style="background: #F5B544; color: #1A1406; border: 0; border-radius: 12px; padding: 12px 18px; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px; min-height: 44px; cursor: pointer">Nuevo código</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = 25, cells = [];
+    const finder = (r, c, r0, c0) => {
+      const y = r - r0, x = c - c0;
+      if (y < 0 || x < 0 || y > 6 || x > 6) return null;
+      if (y === 0 || y === 6 || x === 0 || x === 6) return true;
+      if (y >= 2 && y <= 4 && x >= 2 && x <= 4) return true;
+      return false;
+    };
+    let seed = 7;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      let on = finder(r, c, 0, 0);
+      if (on === null) on = finder(r, c, 0, n - 7);
+      if (on === null) on = finder(r, c, n - 7, 0);
+      const nearFinder = (r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8);
+      if (on === null) on = nearFinder ? false : rnd() > 0.52;
+      cells.push({ style: 'background:' + (on ? '#17191E' : 'transparent') });
+    }
+    return { cells };
+  }
+}
+</script>
+</body>
+</html>

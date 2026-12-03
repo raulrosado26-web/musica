@@ -1,0 +1,15 @@
+# Configuración de la CLI de Supabase para este proyecto.
+# El ID real se toma de `supabase link --project-ref <ref>`.
+project_id = "musica"
+
+# Las tres funciones validan por su cuenta (rate limit + tokens). Se desactiva
+# la verificación de JWT para que funcionen igual con la anon key clásica y con
+# las nuevas publishable keys (sb_publishable_…), que no son JWT.
+[functions.create_session]
+verify_jwt = false
+
+[functions.claim]
+verify_jwt = false
+
+[functions.search]
+verify_jwt = false
