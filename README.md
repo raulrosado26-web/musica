@@ -2,6 +2,8 @@
 
 Controla desde el cel la música que suena en tu lap, escaneando un QR. Se parece a Spotify Connect, pero con YouTube y sin instalar nada.
 
+En línea: https://musica-eight-theta.vercel.app
+
 - `/` es la lap: QR, reproductor oficial de YouTube, cola.
 - `/r/:code` es el cel: el control remoto (Control, Buscar, Cola).
 
